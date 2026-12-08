@@ -1,57 +1,37 @@
-public class Pelicula {
-    private String titulo;
-    private String director;
-    private int duracionMinutos;
+// Clase de prueba
+public class TestPelicula {
+    public static void main(String[] args) {
+        // Creamos una película
+        Pelicula pelicula = new Pelicula("Origen", "Christopher Nolan", 148);
 
-    public Pelicula(String titulo, String director, int duracionMinutos) {
-        this.titulo = titulo;
-        this.director = director;
-        this.duracionMinutos = duracionMinutos;
-    }
+        // La mostramos por pantalla
+        System.out.println("Datos de la pelicula");
+        pelicula.mostrarInformacion();
 
-    public void mostrarInformacion(){
-        System.out.println(toString());
-    }
-
-    public String getTitulo() {
-        return titulo;
-    }
-
-    public void setTitulo(String titulo) {
-        if(titulo==null||titulo.trim().isEmpty()){
-            throw new IllegalArgumentException("El titulo no puede estar vacio o nulo");
+        // Modificamos el título y el director con los setters
+        pelicula.setTitulo("Interstellar");
+        pelicula.setDirector("Christopher Nolan");
+        // Probamos una duración no válida (negativa): el setter lanza una
+        // IllegalArgumentException, la capturamos con try-catch y mostramos su mensaje
+        try{
+            pelicula.setDuracionMinutos(-10);
         }
-        this.titulo = titulo;
-    }
-
-    public String getDirector() {
-        return director;
-    }
-
-    public void setDirector(String director) {
-        if(director==null||director.trim().isEmpty()){
-            throw new IllegalArgumentException("El director no puede estar vacio o nulo");
+        catch (IllegalArgumentException e){
+            System.out.println("Error: " + e.getMessage());
         }
-        this.director = director;
-    }
 
-    public int getDuracionMinutos() {
-        return duracionMinutos;
-    }
+        // Ahora cambiamos la duración por un valor válido
+        pelicula.setDuracionMinutos(169);
 
-    public void setDuracionMinutos(int duracionMinutos) {
-        if (duracionMinutos<=0){
-            throw new IllegalArgumentException("Tiene que ser mayor que cero");
-        }
-        this.duracionMinutos = duracionMinutos;
-    }
+        // Mostramos la película completa (esto llama a toString())
+        System.out.println(pelicula);
 
-    @Override
-    public String toString() {
-        return "Pelicula{"+
-                "titulo="+titulo+"\""+
-                ", director='"+director+'\''+
-                ", duracionMinutos="+duracionMinutos+
-                '}';
+        // Mostramos cada dato por separado con los getters
+        System.out.println("Titulo:" + pelicula.getTitulo());
+        System.out.println("Director" + pelicula.getDirector());
+        System.out.println("Duración:" + pelicula.getDuracionMinutos());
+
+
+
     }
 }
